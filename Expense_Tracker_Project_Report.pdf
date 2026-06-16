@@ -1,0 +1,534 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Length 1684 >>
+stream
+BT
+/F1 20 Tf 50 760 Td (Expense Tracker Application - Project Report) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 723 Td (Project: Flutter Expense Tracker) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 704 Td (Prepared for: Academic project documentation) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 685 Td (Date: 16 June 2026) Tj
+1 0 0 1 0 0 Tm
+/F1 15 Tf 50 662 Td (1. Application Summary) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 638 Td (The Expense Tracker application is a simple Flutter mobile app used to record daily) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 624 Td (expenses. The user can add an expense title, amount, category, and date. The home screen) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 610 Td (displays the total expense amount, the number of transactions, and a list of saved) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 596 Td (expense records.) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 577 Td (The application stores expenses locally using SharedPreferences. Each Expense object is) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 563 Td (converted into a map, encoded as JSON, and saved as a string list. When the app starts,) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 549 Td (saved records are loaded back into Expense objects and shown on the screen.) Tj
+1 0 0 1 0 0 Tm
+/F1 15 Tf 50 526 Td (2. Main Features) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 60 502 Td (- Add a new expense with title, amount, category, and selected date.) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 60 486 Td (- View all expenses in a scrollable list.) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 60 470 Td (- Display total expense amount and transaction count.) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 60 454 Td (- Delete an expense from the list.) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 60 438 Td (- Persist expenses locally using SharedPreferences.) Tj
+1 0 0 1 0 0 Tm
+ET
+endstream
+endobj
+5 0 obj
+<< /Length 2007 >>
+stream
+BT
+/F1 15 Tf 50 756 Td (3. Project Structure) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 730 Td (lib/) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 719 Td (  main.dart) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 708 Td (  models/) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 697 Td (    expense.dart) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 686 Td (  screens/) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 675 Td (    home_screen.dart) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 664 Td (    add_expense_screen.dart) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 653 Td (  widgets/) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 642 Td (    expense_card.dart) Tj
+1 0 0 1 0 0 Tm
+/F1 15 Tf 50 618 Td (4. Flutter Concepts Used) Tj
+1 0 0 1 0 0 Tm
+/F1 12 Tf 50 594 Td (MaterialApp and ThemeData) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 578 Td (Used in lib/main.dart to create the root Flutter application, remove the debug banner,) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 564 Td (set the app title, apply a basic blue theme, and load HomeScreen as the first screen.) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 543 Td (return MaterialApp\() Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 532 Td (  debugShowCheckedModeBanner: false,) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 521 Td (  title: 'Expense Tracker',) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 510 Td (  theme: ThemeData\() Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 499 Td (    primarySwatch: Colors.blue,) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 488 Td (  \),) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 477 Td (  home: const HomeScreen\(\),) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 466 Td (\);) Tj
+1 0 0 1 0 0 Tm
+/F1 12 Tf 50 446 Td (StatelessWidget) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 430 Td (Used for MyApp and ExpenseCard. These widgets do not manage their own changing state.) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 416 Td (ExpenseCard simply receives an Expense and displays it.) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 395 Td (class ExpenseCard extends StatelessWidget {) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 384 Td (  final Expense expense;) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 373 Td (  final VoidCallback onDelete;) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 362 Td (}) Tj
+1 0 0 1 0 0 Tm
+ET
+endstream
+endobj
+6 0 obj
+<< /Length 1873 >>
+stream
+BT
+/F1 12 Tf 50 760 Td (StatefulWidget and State) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 744 Td (Used in HomeScreen and AddExpenseScreen because both screens need changing data.) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 730 Td (HomeScreen manages the expense list. AddExpenseScreen manages input fields, selected) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 716 Td (category, and selected date.) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 695 Td (class _HomeScreenState extends State<HomeScreen> {) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 684 Td (  List<Expense> expenses = [];) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 673 Td (}) Tj
+1 0 0 1 0 0 Tm
+/F1 12 Tf 50 653 Td (setState) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 637 Td (Used to refresh the UI after adding, deleting, loading, selecting category, or selecting) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 623 Td (date.) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 602 Td (setState\(\(\) {) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 591 Td (  expenses.add\(expense\);) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 580 Td (}\);) Tj
+1 0 0 1 0 0 Tm
+/F1 12 Tf 50 560 Td (TextEditingController) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 544 Td (Used in AddExpenseScreen to read text entered by the user for title and amount.) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 523 Td (final titleController = TextEditingController\(\);) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 512 Td (final amountController = TextEditingController\(\);) Tj
+1 0 0 1 0 0 Tm
+/F1 12 Tf 50 492 Td (Input Widgets) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 476 Td (TextField is used for title and amount. DropdownButtonFormField is used for category) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 462 Td (selection. TextButton.icon opens the date picker.) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 441 Td (TextField\() Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 430 Td (  controller: amountController,) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 419 Td (  keyboardType: TextInputType.number,) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 408 Td (\)) Tj
+1 0 0 1 0 0 Tm
+ET
+endstream
+endobj
+7 0 obj
+<< /Length 1879 >>
+stream
+BT
+/F1 12 Tf 50 760 Td (Date Picker) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 744 Td (Used in AddExpenseScreen so the user can select a date before saving an expense. The) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 730 Td (selected date is stored in selectedDate and passed to the Expense object.) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 709 Td (Future<void> pickDate\(\) async {) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 698 Td (  final pickedDate = await showDatePicker\() Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 687 Td (    context: context,) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 676 Td (    initialDate: selectedDate,) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 665 Td (    firstDate: DateTime\(2000\),) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 654 Td (    lastDate: DateTime.now\(\),) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 643 Td (  \);) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 632 Td () Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 621 Td (  if \(pickedDate != null\) {) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 610 Td (    setState\(\(\) {) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 599 Td (      selectedDate = pickedDate;) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 588 Td (    }\);) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 577 Td (  }) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 566 Td (}) Tj
+1 0 0 1 0 0 Tm
+/F1 12 Tf 50 546 Td (Navigator) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 530 Td (Navigator.push opens the AddExpenseScreen. Navigator.pop returns the newly created) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 516 Td (Expense object back to HomeScreen.) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 495 Td (final result = await Navigator.push\() Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 484 Td (  context,) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 473 Td (  MaterialPageRoute\() Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 462 Td (    builder: \(context\) => const AddExpenseScreen\(\),) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 451 Td (  \),) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 440 Td (\);) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 418 Td (Navigator.pop\(context, expense\);) Tj
+1 0 0 1 0 0 Tm
+ET
+endstream
+endobj
+8 0 obj
+<< /Length 2087 >>
+stream
+BT
+/F1 12 Tf 50 760 Td (ListView.builder) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 744 Td (Used in HomeScreen to efficiently display all saved expenses. It builds one ExpenseCard) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 730 Td (for each expense item.) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 709 Td (ListView.builder\() Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 698 Td (  itemCount: expenses.length,) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 687 Td (  itemBuilder: \(context, index\) {) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 676 Td (    return ExpenseCard\() Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 665 Td (      expense: expenses[index],) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 654 Td (      onDelete: \(\) => deleteExpense\(index\),) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 643 Td (    \);) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 632 Td (  },) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 621 Td (\)) Tj
+1 0 0 1 0 0 Tm
+/F1 12 Tf 50 601 Td (SharedPreferences and JSON) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 585 Td (Used for local storage. Expenses are converted to maps, encoded to JSON strings, and) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 571 Td (saved as a string list. This allows the data to remain after closing the app.) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 550 Td (final List<String> data = expenses.map\(\(e\) {) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 539 Td (  return jsonEncode\(e.toMap\(\)\);) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 528 Td (}\).toList\(\);) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 517 Td () Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 506 Td (await prefs.setStringList\('expenses', data\);) Tj
+1 0 0 1 0 0 Tm
+/F1 12 Tf 50 486 Td (Model Class and Enum) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 470 Td (Expense represents one expense record. Category is an enum used to restrict category) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 456 Td (values to food, transport, shopping, and entertainment.) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 435 Td (enum Category {) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 424 Td (  food,) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 413 Td (  transport,) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 402 Td (  shopping,) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 391 Td (  entertainment,) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 380 Td (}) Tj
+1 0 0 1 0 0 Tm
+ET
+endstream
+endobj
+9 0 obj
+<< /Length 3133 >>
+stream
+BT
+/F1 15 Tf 50 756 Td (5. Data Flow Diagram - Level 0) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 730 Td (              +----------------+) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 719 Td (              |      User      |) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 708 Td (              +-------+--------+) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 697 Td (                      |) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 686 Td (                      | expense details) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 675 Td (                      v) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 664 Td (        +-------------+--------------+) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 653 Td (        |   Expense Tracker App      |) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 642 Td (        | add, view, delete expense  |) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 631 Td (        +-------------+--------------+) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 620 Td (                      |) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 609 Td (                      | JSON string list) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 598 Td (                      v) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 587 Td (              +-------+--------+) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 576 Td (              | Local Storage  |) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 565 Td (              | SharedPrefs    |) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 554 Td (              +----------------+) Tj
+1 0 0 1 0 0 Tm
+/F1 15 Tf 50 530 Td (6. Data Flow Diagram - Level 1) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 504 Td (User) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 493 Td (  |) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 482 Td (  | enters title, amount, category, date) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 471 Td (  v) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 460 Td (+-------------------+       creates       +----------------+) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 449 Td (| Add Expense Form  +-------------------->+ Expense Object |) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 438 Td (+-------------------+                     +-------+--------+) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 427 Td (                                                   |) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 416 Td (                                                   | returns object) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 405 Td (                                                   v) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 394 Td (+-------------------+       updates       +--------+-------+) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 383 Td (| Home Screen List  +<--------------------+ App State      |) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 372 Td (+---------+---------+                     +--------+-------+) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 361 Td (          |                                        |) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 350 Td (          | displays cards                         | save/load) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 339 Td (          v                                        v) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 328 Td (+-------------------+                     +----------------+) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 317 Td (| ExpenseCard Widget|                     | SharedPrefs DB |) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 306 Td (+-------------------+                     +----------------+) Tj
+1 0 0 1 0 0 Tm
+ET
+endstream
+endobj
+10 0 obj
+<< /Length 2183 >>
+stream
+BT
+/F1 15 Tf 50 756 Td (7. Use Case Diagram) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 730 Td (                 +--------------------------------+) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 719 Td (                 |      Expense Tracker System     |) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 708 Td (                 |                                |) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 697 Td (User ----------->|  Add Expense                    |) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 686 Td (User ----------->|  Select Expense Date            |) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 675 Td (User ----------->|  Select Category                |) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 664 Td (User ----------->|  View Expense List              |) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 653 Td (User ----------->|  View Total Expense             |) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 642 Td (User ----------->|  Delete Expense                 |) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 631 Td (                 |                                |) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 620 Td (                 |  Save Expenses Locally          |) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 609 Td (                 |  Load Expenses on App Start     |) Tj
+1 0 0 1 0 0 Tm
+/F3 8.5 Tf 60 598 Td (                 +--------------------------------+) Tj
+1 0 0 1 0 0 Tm
+/F1 15 Tf 50 574 Td (8. Use Case Details) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 60 550 Td (- Add Expense: User enters title and amount, chooses category and date, then taps) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 60 536 Td (  Save Expense.) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 60 520 Td (- Select Expense Date: User taps Set Date and chooses a date using the date picker.) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 60 504 Td (- View Expense List: User sees saved expenses displayed as cards on HomeScreen.) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 60 488 Td (- View Total Expense: App calculates and displays the sum of all expense amounts.) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 60 472 Td (- Delete Expense: User taps the delete icon on an ExpenseCard to remove the record.) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 60 456 Td (- Save and Load Expenses: App stores expense data locally and loads it when opened) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 60 442 Td (  again.) Tj
+1 0 0 1 0 0 Tm
+ET
+endstream
+endobj
+11 0 obj
+<< /Length 1781 >>
+stream
+BT
+/F1 15 Tf 50 756 Td (9. Working Flow) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 732 Td (When the application starts, main.dart runs MyApp, which opens HomeScreen. HomeScreen) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 718 Td (calls loadExpenses in initState to read saved data from SharedPreferences. If data) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 704 Td (exists, it is decoded from JSON and converted into Expense objects.) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 685 Td (When the user taps the floating action button, AddExpenseScreen opens. The user enters) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 671 Td (expense details and taps Save Expense. The screen validates title and amount, creates an) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 657 Td (Expense object, and returns it to HomeScreen using Navigator.pop.) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 638 Td (HomeScreen receives the result, adds it to the expense list, refreshes the UI using) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 624 Td (setState, and saves the updated list to SharedPreferences. When deleting, the selected) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 610 Td (item is removed and storage is updated again.) Tj
+1 0 0 1 0 0 Tm
+/F1 15 Tf 50 587 Td (10. Conclusion) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 563 Td (This project demonstrates important beginner-to-intermediate Flutter concepts such as) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 549 Td (widgets, state management with setState, navigation, form input, date selection,) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 535 Td (reusable widgets, model classes, enums, JSON conversion, and local persistent storage.) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 521 Td (The application is small, clear, and practical, making it suitable for learning how a) Tj
+1 0 0 1 0 0 Tm
+/F2 10 Tf 50 507 Td (Flutter app moves data between screens and keeps data saved locally.) Tj
+1 0 0 1 0 0 Tm
+ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 20 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 4 0 R >>
+endobj
+13 0 obj
+<< /Type /Page /Parent 20 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 5 0 R >>
+endobj
+14 0 obj
+<< /Type /Page /Parent 20 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 6 0 R >>
+endobj
+15 0 obj
+<< /Type /Page /Parent 20 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 7 0 R >>
+endobj
+16 0 obj
+<< /Type /Page /Parent 20 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 8 0 R >>
+endobj
+17 0 obj
+<< /Type /Page /Parent 20 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 9 0 R >>
+endobj
+18 0 obj
+<< /Type /Page /Parent 20 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 10 0 R >>
+endobj
+19 0 obj
+<< /Type /Page /Parent 20 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 11 0 R >>
+endobj
+20 0 obj
+<< /Type /Pages /Kids [12 0 R 13 0 R 14 0 R 15 0 R 16 0 R 17 0 R 18 0 R 19 0 R] /Count 8 >>
+endobj
+21 0 obj
+<< /Type /Catalog /Pages 20 0 R >>
+endobj
+xref
+0 22
+0000000000 65535 f 
+0000000015 00000 n 
+0000000090 00000 n 
+0000000160 00000 n 
+0000000228 00000 n 
+0000001964 00000 n 
+0000004023 00000 n 
+0000005948 00000 n 
+0000007879 00000 n 
+0000010018 00000 n 
+0000013203 00000 n 
+0000015439 00000 n 
+0000017273 00000 n 
+0000017421 00000 n 
+0000017569 00000 n 
+0000017717 00000 n 
+0000017865 00000 n 
+0000018013 00000 n 
+0000018161 00000 n 
+0000018310 00000 n 
+0000018459 00000 n 
+0000018567 00000 n 
+trailer
+<< /Size 22 /Root 21 0 R >>
+startxref
+18618
+%%EOF

@@ -1,5 +1,10 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
 import '../models/expense.dart';
+import '../widgets/expense_card.dart';
+import 'add_expense_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -9,58 +14,74 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  // List to store expenses
-  final List<Expense> _expenses = [];
+  List<Expense> expenses = [];
 
   @override
   void initState() {
     super.initState();
-
-    // Dummy data for testing
-    _expenses.addAll([
-      Expense(
-        title: "Burger",
-        amount: 250,
-        category: Category.food,
-        date: DateTime.now(),
-      ),
-      Expense(
-        title: "Taxi",
-        amount: 500,
-        category: Category.transport,
-        date: DateTime.now(),
-      ),
-    ]);
+    loadExpenses();
   }
 
-  // Add Expense
-  void addExpense(Expense expense) {
-    setState(() {
-      _expenses.add(expense);
-    });
+  // SAVE DATA
+  Future<void> saveExpenses() async {
+    final prefs = await SharedPreferences.getInstance();
+
+    final List<String> data = expenses.map((e) {
+      return jsonEncode(e.toMap());
+    }).toList();
+
+    await prefs.setStringList('expenses', data);
+
+    print("Saved: ${data.length}");
   }
 
-  // Delete Expense
-  void deleteExpense(Expense expense) {
-    setState(() {
-      _expenses.remove(expense);
-    });
-  }
+  // LOAD DATA
+  Future<void> loadExpenses() async {
+    final prefs = await SharedPreferences.getInstance();
 
-  // Total Amount
-  double getTotalAmount() {
-    double total = 0;
+    final List<String>? data = prefs.getStringList('expenses');
 
-    for (var expense in _expenses) {
-      total += expense.amount;
+    if (data == null) {
+      print("No saved data found");
+      return;
     }
 
-    return total;
+    final loaded = data.map((item) {
+      return Expense.fromMap(jsonDecode(item));
+    }).toList();
+
+    setState(() {
+      expenses = loaded;
+    });
+
+    print("Loaded: ${loaded.length}");
   }
 
-  // Total Transactions
-  int getTotalCount() {
-    return _expenses.length;
+  // ADD EXPENSE
+  void addExpense(Expense expense) {
+    setState(() {
+      expenses.add(expense);
+    });
+
+    saveExpenses();
+  }
+
+  // DELETE EXPENSE
+  void deleteExpense(int index) {
+    setState(() {
+      expenses.removeAt(index);
+    });
+
+    saveExpenses();
+  }
+
+  // TOTAL CALCULATION
+  double get totalExpense {
+    double total = 0;
+    for (var e in expenses) {
+      total += e.amount;
+    }
+    return total;
   }
 
   @override
@@ -69,63 +90,56 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: const Text("Expense Tracker"),
       ),
+
       body: Column(
         children: [
-          // Summary Section
-          Padding(
-            padding: const EdgeInsets.all(12),
-            child: Column(
-              children: [
-                Text(
-                  "Total: Rs ${getTotalAmount()}",
-                  style: const TextStyle(fontSize: 18),
-                ),
-                Text(
-                  "Transactions: ${getTotalCount()}",
-                  style: const TextStyle(fontSize: 16),
-                ),
-              ],
+          Card(
+            margin: const EdgeInsets.all(12),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                children: [
+                  Text(
+                    "Total: Rs ${totalExpense.toStringAsFixed(2)}",
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  Text("Transactions: ${expenses.length}"),
+                ],
+              ),
             ),
           ),
 
-          // Expense List
           Expanded(
-            child: ListView.builder(
-              itemCount: _expenses.length,
-              itemBuilder: (context, index) {
-                final expense = _expenses[index];
-
-                return Card(
-                  margin: const EdgeInsets.symmetric(
-                      horizontal: 10, vertical: 5),
-                  child: ListTile(
-                    title: Text(expense.title),
-                    subtitle: Text(
-                      "${expense.category.name} | ${expense.date.toLocal().toString().split(' ')[0]}",
-                    ),
-                    trailing: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text("Rs ${expense.amount}"),
-                        IconButton(
-                          icon: const Icon(Icons.delete, color: Colors.red),
-                          onPressed: () {
-                            deleteExpense(expense);
-                          },
-                        ),
-                      ],
-                    ),
+            child: expenses.isEmpty
+                ? const Center(child: Text("No Expenses Found"))
+                : ListView.builder(
+                    itemCount: expenses.length,
+                    itemBuilder: (context, index) {
+                      return ExpenseCard(
+                        expense: expenses[index],
+                        onDelete: () => deleteExpense(index),
+                      );
+                    },
                   ),
-                );
-              },
-            ),
           ),
         ],
       ),
 
       floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          // Will connect to Add Expense screen later
+        onPressed: () async {
+          final result = await Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const AddExpenseScreen(),
+            ),
+          );
+
+          if (result != null && result is Expense) {
+            addExpense(result);
+          }
         },
         child: const Icon(Icons.add),
       ),
